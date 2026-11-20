@@ -32,9 +32,10 @@ Personal defaults across agent tools. The user's current instructions, the host'
 - When fixing a bug, first write a failing test that reproduces it, then keep that test with the fix. New behavior ships with tests in the same branch.
 - Run checks related to the changed files before committing or reporting completion. Find the commands in repository instructions, scripts, or CI. If the related test surface remains unclear, ask rather than running the whole suite by default.
 - For documentation-only changes, verify referenced files, links, and command examples. For UI behavior, inspect the running result when the necessary tools are available.
+- For migrations, data changes, backend logic, and backward compatibility, show before-and-after proof: run the same queries or API calls on the base branch and on the change, and compare the outputs. Run each migration forward and back on a copy of realistic data and report row counts.
 - Spend review on blast radius: read the code of catastrophic layers (data, access, domain logic, contracts); check the rest against evidence such as tests, screenshots, or evals.
 - Review the final diff against the request for correctness, regressions, and unrelated changes. Validate worker findings and test evidence; a success message alone is insufficient.
-- Report what changed, what was verified, and what remains unverified or blocked. Distinguish checks actually run from suggested checks.
+- Report what changed, what was verified, and what remains unverified or blocked. Distinguish checks actually run from suggested checks. Close a finished task with one line on fit: whether the model and effort were more than the task needed, about right, or short of it, and why.
 
 ## Scope And Style
 

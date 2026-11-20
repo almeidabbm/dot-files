@@ -144,9 +144,11 @@ def summarize(sessions, extra=None):
                 row["compactions"] += 1
                 continue
             row["messages"] += 1
+            row[f"messages_{tool}"] += 1
             for key, pattern in PATTERNS.items():
                 if re.search(pattern, text, re.I):
                     row[key] += 1
+                    row[f"{key}_{tool}"] += 1  # shortcut: split by tool only, add model when one tool runs several
             if MERGE_RULE.search(text) and len(text.split()) > 12:
                 row["merge_rules_restated"] += 1
             if tool != "cursor":
@@ -186,6 +188,7 @@ def self_test():
     assert r["sessions"] == 3 and r["sessions_claude"] == 2 and r["sessions_codex"] == 1, r
     assert r["status_asks"] == 1 and r["size_pushback"] == 1 and r["merge_rules_restated"] == 1, r
     assert r["peak_parallel_sessions"] == 2 and r["compactions"] == 1 and r["messages"] == 3, r
+    assert r["messages_claude"] == 2 and r["messages_codex"] == 1 and r["status_asks_claude"] == 1, r
     print("self-test ok")
 
 
