@@ -1,6 +1,6 @@
 ---
 name: prove-pr
-description: Take a finished draft PR to ready-for-review with evidence: independent reviews on three or more models in a loop until clean, manual tests with recordings, a size pass, and a proof page. Ends by babysitting without merging. Load when the user says prove it, ship it, or asks for reviews plus proof of work on a PR.
+description: Take a finished draft PR to ready-for-review with evidence: independent reviews on three or more models in a loop until clean, manual tests with recordings, a size pass, and a proof page. Ends by babysitting; merges only when the user said ship it. Load when the user says prove it, ship it, or asks for reviews plus proof of work on a PR.
 ---
 
 # Prove PR
