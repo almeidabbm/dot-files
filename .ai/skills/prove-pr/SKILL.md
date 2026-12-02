@@ -7,9 +7,9 @@ description: Take a finished draft PR to ready-for-review with evidence: indepen
 
 Start from a draft PR with its risk map (`git-workflow`). Each step's agents run in parallel (`delegate`).
 
-1. **Review.** At least three fresh-context reviewers, each on a different model. Same brief for all: the diff, the ticket, the risk map, `delegate/review-standards.md`. Never your reasoning or the implementers' reports.
+1. **Review.** At least three fresh-context reviewers, each on a different model. Same brief for all: `delegate`'s independent-review brief plus the risk map.
 2. **Test by hand.** Testers drive the change on a running preview (`dev-stack`), one per risky flow in the risk map. Each returns a screen recording, screenshots, and the API or database output it checked, and says what it did not test.
-3. **Fix and loop.** Fix every blocker and should-fix, then run steps 1 and 2 again with new agents: never resume or message an earlier reviewer or tester. Rerun manual tests only for flows the fixes touch. The loop ends when a whole fresh round finds no blocker or should-fix. After three rounds that still find them, stop and tell me instead of starting a fourth.
+3. **Fix and loop.** Fix every blocker and should-fix, then run steps 1 and 2 again with new agents. Rerun manual tests only for flows the fixes touch. The loop ends when a whole fresh round finds no blocker or should-fix. After three rounds that still find them, stop and tell me instead of starting a fourth.
 4. **Size pass.** Run /ponytail on the final diff. Cut what it finds unless it removes something the ticket asked for; a cut sends you back to step 3.
 5. **Proof page.** An artifact built only from step 2 and 3 captures and outputs: per risk, what was tested, the recording, the result. Anything not tested is listed as not tested. Nothing written from memory.
 6. **Ready.** `gh pr ready`, then `babysit-pr` in babysit mode. Never merge unless the user said ship it; then use `babysit-pr`'s merge mode.

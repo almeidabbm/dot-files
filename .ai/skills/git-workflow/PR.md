@@ -37,5 +37,4 @@ Rules:
 - Every sentence under Proof names its evidence. A claim with none moves to **Not covered**.
 - Proof compares base and head: the same checks, on both SHAs, with both named.
 - The PR is self-contained. The detailed proof and the risk map live in the private artifact or the project's state folder, which the PR never links, since its readers can't open them.
-- In a public repository the description names no customers and holds no security detail or internal reasoning.
 - Images are hosted where every reader of the PR can open them.

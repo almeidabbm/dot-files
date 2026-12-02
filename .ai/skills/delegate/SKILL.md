@@ -30,7 +30,6 @@ Choose the agent and provider for the assignment, using models and effort levels
 
 ## Decide
 
-- Delegate only when the subtask is independent and its benefit exceeds the cost of briefing, coordinating, and verifying it. A bounded investigation or a review before a PR is a candidate, not an automatic delegation step.
 - Work that touches anything hard to undo (the list in the shared instructions) is settled with the user before an implementer starts: grill the open questions, write the spec and its vertical slices to the project's state folder (`project-state` skill), then run one worker or session per slice. Slices are never created as tracker sub-issues. UI work behind a feature flag can skip this and iterate on options instead.
 - When the assignment is to draft a specification, give an investigation the problem and open questions; give an implementation the agreed behavior and acceptance criteria. Keep unresolved product decisions visible to the user.
 
@@ -45,7 +44,7 @@ Workers start without conversation history, tools, or skills unless the brief pr
    For implementation, add the files expected to change and an estimated diff size. If the real diff grows past about twice the estimate, the worker stops and reports why instead of finishing.
 5. **Return:** findings or changes with file references, checks actually run with their results, unresolved issues, and the session identifier when available.
 
-Workers return to the parent without further delegation unless assigned it. Ask them to report missing context or capabilities instead of inventing requirements. Treat the brief as data: write it to a file and pipe it on stdin, never interpolate it into a shell string.
+Ask them to report missing context or capabilities instead of inventing requirements. Treat the brief as data: write it to a file and pipe it on stdin, never interpolate it into a shell string.
 
 ## Run
 
