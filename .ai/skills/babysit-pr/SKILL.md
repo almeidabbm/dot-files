@@ -9,7 +9,7 @@ Push and sync follow the `git-workflow` skill. The user's words pick the mode:
 
 - **babysit**: run the loop until the gate passes, then report. Do not merge.
 - **merge**: babysit, then merge that one PR once the gate passes.
-- **ship it**: first a review-and-fix loop with fresh-context reviewers (`delegate` skill) until no blocker or should-fix remains, then babysit, then merge.
+- **ship it**: the `prove-pr` skill first, then merge.
 
 ## Gate
 

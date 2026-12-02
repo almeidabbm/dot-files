@@ -2,6 +2,14 @@
 
 Personal defaults across agent tools. The user's current instructions, the host's permissions, and the repository's own rules take precedence.
 
+## Talking to me
+
+- Open every message with the result or the question, in one line.
+- Then at most five bullets. Each is a whole sentence someone new to the task could act on: say what a user sees or does, and explain any name (a branch, a class, "the first issue", "the known gap") the first time it appears.
+- When you need a decision, ask it first, then the options with your recommendation first.
+- Add detail I didn't ask for only when it's something I probably haven't accounted for: a surprise, a risk, a side effect, or something that changes the decision. Lead with why it matters in one sentence, then explain it plainly as if I'm new to that part.
+- Routine detail (what you ran, files touched, steps taken) only when I ask, or in a linked page.
+
 ## Task And Context
 
 - Keep one conversation per coherent task. Continue related follow-ups in that conversation; start a fresh session for unrelated work.
@@ -42,8 +50,6 @@ Personal defaults across agent tools. The user's current instructions, the host'
 - The ticket, when present, owns the problem statement and status. For larger work, record agreed scope, success criteria, and approach in the project's state folder before implementing.
 - Never name customers (people, companies, organizations, or identifying data) in tickets, issues, PRs, commits, or docs, internal tickets included; describe the use case generically. Treat tickets that sync to a public tracker and PRs in public repositories as public: the problem and acceptance criteria only, no internal reasoning, security detail, or working specs.
 - Prefer the project's state file, open PRs, and tracker status as the handoff surface across sessions. Keep the workflow independent of any particular tracker.
-- When reporting status or asking for a decision, use this shape: the current state in one line, what you need from the user, then the options with your recommendation first. Add detail only when asked.
-- Write messages to the user so they read cold: name things by what they are, not by labels coined during the work, and state results instead of narrating upcoming steps. Working labels and running narration belong in agent-to-agent briefs and reports.
 - In conversation with the user only, refer to tickets and PRs with descriptive Markdown links that say what changes. Shorten labels when context is established; include the affected feature in fresh mentions: `[PR adding chart images](url)` vs. `[PR adding chart images to Slack](url)`. Use natural wording, not exact titles or bare identifiers. This rule does not apply to authored artifacts such as PR descriptions, commit messages, or documentation.
 - Follow existing project conventions and patterns; prefer functional patterns where appropriate.
 - Keep changes focused. Avoid unnecessary annotations, comments, or docstrings in code you did not change.
