@@ -43,7 +43,7 @@ Each round, until the gate passes or a stop condition fires:
 
 A push restarts CI, so the next round waits again.
 
-## Merge
+## Merge (merge mode only)
 
 When the gate passes on the current head commit, merge pinned to it: `gh pr merge <pr> --<method> --match-head-commit <sha>`. Confirm with `gh pr view <pr> --json state,mergeCommit`.
 
