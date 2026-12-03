@@ -22,7 +22,7 @@ Each piece installs on its own if you'd rather not touch your shell or editor:
 | `link-claude.sh` | `unlink-claude.sh` | `~/.claude/`, plus the shared `~/.agents/` links |
 | `link-codex.sh` | `unlink-codex.sh` | `~/.codex/`, plus the shared `~/.agents/` links |
 | `link-opencode.sh` | `unlink-opencode.sh` | `~/.config/opencode/`, plus the shared `~/.agents/` links |
-| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins and skills ([ponytail](https://github.com/DietrichGebert/ponytail), [Impeccable](https://impeccable.style), [Matt Pocock's skills](https://github.com/mattpocock/skills)), installed through each host's plugin CLI or the vendor's installer (Impeccable and Matt's skills also reach Cursor) |
+| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins and skills ([ponytail](https://github.com/DietrichGebert/ponytail), [Impeccable](https://impeccable.style), [Matt Pocock's skills](https://github.com/mattpocock/skills)), installed through each host's plugin CLI or the vendor's installer (all three also reach Cursor) |
 
 Every host script installs the shared `~/.agents/` links (skills for Codex and OpenCode). Only `unlink.sh` removes them, so uninstalling one host never breaks another.
 
@@ -59,7 +59,7 @@ For Cursor Agent chat, add this pointer to **User Rules** in Cursor's rules sett
 At the start of each task, read and follow ~/Develop/dot-files/.ai/shared-instructions.md.
 ```
 
-Cursor's global User Rules apply to Agent chat, not Tab or inline editing ([Cursor rules](https://cursor.com/docs/rules)). The `link-*.sh` scripts install rules for the three tools in the table; they do not configure Cursor or Grok.
+Cursor's global User Rules apply to Agent chat, not Tab or inline editing ([Cursor rules](https://cursor.com/docs/rules)). The `link-*.sh` scripts install the shared rules for the three tools in the table only. For Cursor they set up MCP servers (`link-mcp.sh`), ponytail's hooks, Impeccable, and Matt Pocock's skills (`link-plugins.sh`), and the shared `~/.agents/skills/` links reach it too; the rules still need the User Rules pointer above. They do not configure Grok.
 
 The [research and audit notes](docs/ai-workflow-research.md) record the evidence, including a one-day transcript baseline taken before moving procedures into skills. To evaluate a rule change, use a small direct edit, an independent investigation, and a scoped implementation/review task, and check whether the skill actually loaded and which worker, provider, and model were chosen.
 

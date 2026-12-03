@@ -12,6 +12,7 @@ set -uo pipefail
 
 PONYTAIL_REPO="DietrichGebert/ponytail"
 PONYTAIL_NPM="@dietrichgebert/ponytail"
+PONYTAIL_CURSOR_DIR="$HOME/.local/share/ponytail"
 
 run() {
     local label="$1"
@@ -61,6 +62,20 @@ else
 fi
 
 echo ""
+echo "🖱️  Cursor..."
+if [ -d "$HOME/.cursor" ] && command -v node >/dev/null; then
+    # Cursor's hooks run node from this checkout, so it must stay put; re-running updates it.
+    if [ -d "$PONYTAIL_CURSOR_DIR/.git" ]; then
+        run "ponytail checkout updated" git -C "$PONYTAIL_CURSOR_DIR" pull --ff-only
+    else
+        run "ponytail checkout" git clone "https://github.com/$PONYTAIL_REPO" "$PONYTAIL_CURSOR_DIR"
+    fi
+    run "ponytail hooks" node "$PONYTAIL_CURSOR_DIR/scripts/cursor-hooks.js" install
+else
+    echo "  ℹ️  Cursor or node not installed, skipping"
+fi
+
+echo ""
 echo "🎨 Skills for Claude Code, Codex, OpenCode, and Cursor..."
 if command -v npx >/dev/null; then
     # Old Impeccable shipped as separate skills (/polish, /critique, ...); the new one is a single /impeccable.
@@ -78,6 +93,6 @@ else
 fi
 
 echo ""
-echo "📝 Restart Claude Code, Codex, and OpenCode to load plugins."
+echo "📝 Restart Claude Code, Codex, OpenCode, and Cursor to load plugins."
 echo ""
 echo "🎉 Plugin setup complete!"
