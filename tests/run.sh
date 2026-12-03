@@ -84,6 +84,20 @@ check "unlink.sh removes shared ~/.agents skills" '[[ ! -L "$HOME/.agents/skills
 check "unlink.sh leaves the sibling-directory link alone" '[[ -L "$HOME/.agents/skills/keep" ]]'
 
 echo ""
+echo "🧪 doctor"
+NO_NIX_PATH="/usr/bin:/bin"
+PATH="$NO_NIX_PATH" "$DOTS/doctor.sh" > "$TMP/doctor-missing.out" 2>&1
+check "doctor: flags missing Nix" 'grep -q "❌ Nix installed" "$TMP/doctor-missing.out"'
+check "doctor: flags missing Starship" 'grep -q "❌ Starship in the Nix profile" "$TMP/doctor-missing.out"'
+mkdir -p "$TMP/fake-nix/bin" "$HOME/.nix-profile/bin"
+printf '#!/bin/sh\n' > "$TMP/fake-nix/bin/nix"
+printf '#!/bin/sh\n' > "$HOME/.nix-profile/bin/starship"
+chmod +x "$TMP/fake-nix/bin/nix" "$HOME/.nix-profile/bin/starship"
+PATH="$TMP/fake-nix/bin:$NO_NIX_PATH" "$DOTS/doctor.sh" > "$TMP/doctor-present.out" 2>&1
+check "doctor: passes installed Nix" 'grep -q "✅ Nix installed" "$TMP/doctor-present.out"'
+check "doctor: passes Starship in the Nix profile" 'grep -q "✅ Starship in the Nix profile" "$TMP/doctor-present.out"'
+
+echo ""
 echo "────────────────────────────────"
 echo "  $pass passed, $fail failed"
 [[ "$fail" -eq 0 ]]

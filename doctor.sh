@@ -42,6 +42,20 @@ check_absent() {
     fi
 }
 
+check_installed() {
+    local desc="$1"
+    local fix="$2"
+    shift 2
+
+    if "$@"; then
+        echo "  ✅ $desc"
+        ((pass++))
+    else
+        echo "  ❌ $desc — $fix"
+        ((fail++))
+    fi
+}
+
 echo "🩺 dot-files doctor — read-only health check"
 echo ""
 
@@ -57,6 +71,14 @@ if [[ "$(uname)" == "Darwin" ]]; then
 else
     check_link "$HOME/.fzf.zsh" "/dot-files/.fzf.zsh" "FZF config (Linux)"
 fi
+
+echo ""
+echo "📦 Personal Nix tools"
+NIX_PROFILE_ADD='run: nix profile add "path:$HOME/Develop/dot-files/.config/nix#default"'
+has_nix() { command -v nix >/dev/null; }
+check_installed "Nix installed" "install it from https://nixos.org/download" has_nix
+check_installed "Starship in the Nix profile" "$NIX_PROFILE_ADD" \
+    test -x "$HOME/.nix-profile/bin/starship"
 
 echo ""
 echo "📜 Shared AI rules (one source -> three tools)"
