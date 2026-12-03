@@ -1,0 +1,2 @@
+# nix-direnv caches `use flake`, so nix only evaluates (and prints) when the flake changes.
+source "$HOME/.nix-profile/share/nix-direnv/direnvrc"

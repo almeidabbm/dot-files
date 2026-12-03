@@ -1,6 +1,9 @@
 # Personal tools from ~/.config/nix/flake.nix.
 path=("$HOME/.nix-profile/bin" "${(@)path:#$HOME/.asdf/shims}")
 
+# direnv config (quiet logs, nix-direnv) lives in this repo.
+export DIRENV_CONFIG="$HOME/Develop/dot-files/.config/direnv"
+
 # direnv: export env vars before p10k instant prompt to avoid console output warning
 # see https://github.com/romkatv/powerlevel10k/issues/702
 if command -v direnv &> /dev/null; then

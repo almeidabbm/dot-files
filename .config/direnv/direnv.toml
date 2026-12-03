@@ -1,0 +1,4 @@
+# Keep direnv quiet so it does not fight the p10k prompt; p10k's direnv segment shows when an .envrc is active.
+[global]
+log_filter = "^$"
+hide_env_diff = true

@@ -14,6 +14,7 @@
           nodejs_24
           pnpm_12
           python311
+          nix-direnv
         ];
       };
     };

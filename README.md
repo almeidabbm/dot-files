@@ -112,6 +112,11 @@ with a symlink. Open a new terminal to use the tools. The linked `.zshrc` puts
 personal tools on PATH before direnv loads project environments, so a project's
 flake can select its own versions.
 
+The flake also installs [nix-direnv](https://github.com/nix-community/nix-direnv), and `.zshrc` points
+`DIRENV_CONFIG` at [`.config/direnv`](.config/direnv), which loads it and hides direnv's
+log lines. Project flakes are cached, so entering a directory stays quiet and does
+not clash with the p10k prompt.
+
 To update the tools:
 
 ```bash
