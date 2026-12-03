@@ -113,8 +113,8 @@ personal tools on PATH before direnv loads project environments, so a project's
 flake can select its own versions.
 
 The flake also installs [Starship](https://starship.rs/) and [nix-direnv](https://github.com/nix-community/nix-direnv), and `.zshrc` points
-`DIRENV_CONFIG` at [`.config/direnv`](.config/direnv), which loads it and hides direnv's
-log lines. Project flakes are cached, so entering a directory stays quiet.
+`DIRENV_CONFIG` at [`.config/direnv`](.config/direnv), which loads it. Project flakes
+are cached, so nix only re-evaluates them when the flake changes.
 
 To update the tools:
 

@@ -1,7 +1,7 @@
 # Personal tools from ~/.config/nix/flake.nix.
 path=("$HOME/.nix-profile/bin" "${(@)path:#$HOME/.asdf/shims}")
 
-# direnv config (quiet logs, nix-direnv) lives in this repo.
+# direnv config (nix-direnv) lives in this repo.
 export DIRENV_CONFIG="$HOME/Develop/dot-files/.config/direnv"
 
 # If you come from bash you might have to change your $PATH.
