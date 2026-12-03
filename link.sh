@@ -63,10 +63,6 @@ echo ""
 echo ""
 "$DOTFILES_DIR/link-plugins.sh"
 
-echo ""
-echo "🔧 Setting up tool configurations..."
-create_symlink "$HOME/Develop/dot-files/.default-npm-packages" "$HOME/.default-npm-packages" "Default NPM packages"
-
 # Platform-specific configurations
 echo ""
 echo "🖥️  Setting up platform-specific configs..."

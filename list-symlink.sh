@@ -11,7 +11,6 @@ targets=(
     "$HOME/.config/nvim/lua|Neovim Lua config"
     "$HOME/.zshrc|Zsh config"
     "$HOME/.p10k.zsh|Powerlevel10k theme"
-    "$HOME/.default-npm-packages|Default NPM packages"
     "$HOME/.fzf.zsh|FZF config (Linux)"
     "$HOME/.fzf.mac.zsh|FZF config (macOS)"
 )

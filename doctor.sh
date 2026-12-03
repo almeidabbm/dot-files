@@ -52,7 +52,6 @@ check_link "$HOME/.config/nvim/lua" "/dot-files/.config/nvim/lua" "Neovim lua co
 check_link "$HOME/.config/nix" "/dot-files/.config/nix" "Personal Nix configuration"
 check_link "$HOME/.zshrc" "/dot-files/.zshrc" "Zsh config"
 check_link "$HOME/.p10k.zsh" "/dot-files/.p10k.zsh" "Powerlevel10k theme"
-check_link "$HOME/.default-npm-packages" "/dot-files/.default-npm-packages" "Default npm packages"
 if [[ "$(uname)" == "Darwin" ]]; then
     check_link "$HOME/.fzf.mac.zsh" "/dot-files/.fzf.mac.zsh" "FZF config (macOS)"
 else
