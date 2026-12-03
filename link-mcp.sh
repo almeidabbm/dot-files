@@ -24,17 +24,6 @@ LINEAR_URL="https://mcp.linear.app/mcp"
 PYLON_URL="https://mcp.usepylon.com/"
 LIGHTDASH_DOCS_URL="https://docs.lightdash.com/mcp"
 
-install_npm_global() {
-    local package="$1"
-    if npm list -g "$package" >/dev/null 2>&1; then
-        echo "  ✅ $package already installed"
-    else
-        npm install -g "$package" 2>/dev/null && \
-            echo "  ✅ $package installed" || \
-            echo "  ⚠️  Failed to install $package"
-    fi
-}
-
 claude_has_mcp() {
     local name="$1"
     (cd "$DOTFILES_DIR" && claude mcp get "$name" >/dev/null 2>&1)
@@ -230,10 +219,6 @@ PY
 }
 
 echo "🔧 Setting up canonical MCP servers..."
-
-echo ""
-echo "📦 Installing NPM packages globally..."
-install_npm_global "chrome-devtools-mcp"
 
 echo ""
 echo "🤖 Claude Code..."

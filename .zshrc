@@ -1,5 +1,5 @@
 # Personal tools from ~/.config/nix/flake.nix.
-path=("$HOME/.nix-profile/bin" "${(@)path:#$HOME/.asdf/shims}")
+path=("$HOME/.nix-profile/bin" $path)
 
 # direnv config (nix-direnv) lives in this repo.
 export DIRENV_CONFIG="$HOME/Develop/dot-files/.config/direnv"
@@ -119,8 +119,6 @@ else
   [ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
 fi
 
-# append completions to fpath
-fpath=(${ASDF_DIR}/completions $fpath)
 # initialise completions with ZSH's compinit
 autoload -Uz compinit && compinit
 
