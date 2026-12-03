@@ -22,7 +22,7 @@ Each piece installs on its own if you'd rather not touch your shell or editor:
 | `link-claude.sh` | `unlink-claude.sh` | `~/.claude/`, plus the shared `~/.agents/` links |
 | `link-codex.sh` | `unlink-codex.sh` | `~/.codex/`, plus the shared `~/.agents/` links |
 | `link-opencode.sh` | `unlink-opencode.sh` | `~/.config/opencode/`, plus the shared `~/.agents/` links |
-| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins ([ponytail](https://github.com/DietrichGebert/ponytail)), installed through each host's plugin CLI |
+| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins and skills ([ponytail](https://github.com/DietrichGebert/ponytail), [Impeccable](https://impeccable.style), [Matt Pocock's skills](https://github.com/mattpocock/skills)), installed through each host's plugin CLI or the vendor's installer |
 
 Every host script installs the shared `~/.agents/` links (skills for Codex and OpenCode). Only `unlink.sh` removes them, so uninstalling one host never breaks another.
 
@@ -47,7 +47,7 @@ The always-loaded file holds task, verification, and style rules plus one-line h
 | [`babysit-pr`](.ai/skills/babysit-pr/SKILL.md) | The user says to merge or babysit a PR: wait for all CI green, fix failures, answer review threads, merge |
 | [`delegate`](.ai/skills/delegate/SKILL.md) | Delegating a bounded investigation, parallel implementation, or independent review; choosing a worker's provider, model, or effort |
 
-Third-party plugins are installed, not vendored: `link-plugins.sh` runs each host's plugin CLI, so the host owns updates. [ponytail](https://github.com/DietrichGebert/ponytail) keeps changes to the smallest complete diff and adds `/ponytail-review` and `/ponytail-audit`; in Codex, trust its two hooks once under `/hooks`.
+Third-party plugins are installed, not vendored: `link-plugins.sh` runs each host's plugin CLI, so the host owns updates. [ponytail](https://github.com/DietrichGebert/ponytail) keeps changes to the smallest complete diff and adds `/ponytail-review` and `/ponytail-audit`; in Codex, trust its two hooks once under `/hooks`. [Impeccable](https://impeccable.style) adds `/impeccable` and design-check hooks that run in every repo (trust them in Codex too); run `/impeccable init` in UI projects. [Matt Pocock's skills](https://github.com/mattpocock/skills) add `/tdd`, `/grilling`, `/to-spec` and more; run `/setup-matt-pocock-skills` once per repo.
 
 There are no custom worker agents. Workers are each host's built-in subagents (an explorer for investigation, a general agent for implementation, a fresh-context review before a PR), briefed by the `delegate` skill. The main agent chooses provider, model, and effort per spawn and can run a worker on either provider from any host: native subagents for the host's own provider, `codex exec` or `claude -p` for the other one, with read-only set by the CLI flag.
 
