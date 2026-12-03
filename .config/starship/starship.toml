@@ -1,0 +1,43 @@
+# Mirrors the old p10k "lean" layout: context on the left, status on the right.
+"$schema" = "https://starship.rs/config-schema.json"
+
+format = "$os$directory$git_branch$git_state$git_status$character"
+right_format = "$status$cmd_duration$jobs$direnv$nix_shell$kubernetes$aws$time"
+
+[os]
+disabled = false
+style = "white"
+symbols.Macos = " "
+
+[directory]
+truncation_length = 4
+truncate_to_repo = false
+style = "bold blue"
+
+[git_branch]
+format = "[$symbol$branch]($style) "
+style = "green"
+
+[status]
+disabled = false
+format = "[✘ $status]($style) "
+
+[cmd_duration]
+min_time = 3_000
+format = "[$duration]($style) "
+
+[direnv]
+disabled = false
+format = "[$symbol$loaded]($style) "
+symbol = "direnv "
+style = "yellow"
+loaded_msg = "●"
+unloaded_msg = "○"
+
+[nix_shell]
+format = "[$symbol$state]($style) "
+
+[time]
+disabled = false
+format = "[$time]($style)"
+style = "dimmed white"

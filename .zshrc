@@ -4,19 +4,6 @@ path=("$HOME/.nix-profile/bin" "${(@)path:#$HOME/.asdf/shims}")
 # direnv config (quiet logs, nix-direnv) lives in this repo.
 export DIRENV_CONFIG="$HOME/Develop/dot-files/.config/direnv"
 
-# direnv: export env vars before p10k instant prompt to avoid console output warning
-# see https://github.com/romkatv/powerlevel10k/issues/702
-if command -v direnv &> /dev/null; then
-  emulate zsh -c "$(direnv export zsh)"
-fi
-
-# Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
-# Initialization code that may require console input (password prompts, [y/n]
-# confirmations, etc.) must go above this block; everything else may go below.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-
 # If you come from bash you might have to change your $PATH.
 # export PATH=$HOME/bin:/usr/local/bin:$PATH
 
@@ -27,7 +14,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # load a random theme each time oh-my-zsh is loaded, in which case,
 # to know which specific one was loaded, run: echo $RANDOM_THEME
 # See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-ZSH_THEME="powerlevel10k/powerlevel10k"
+# Prompt is Starship (initialised at the end of this file), not an oh-my-zsh theme.
+ZSH_THEME=""
 
 # Set list of themes to pick from when loading at random
 # Setting this variable when ZSH_THEME=random will cause zsh to load
@@ -119,9 +107,6 @@ source $ZSH/oh-my-zsh.sh
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-# To customize prompt, run `p10k configure` or edit ~/Develop/dot-files/.p10k.zsh.
-[[ ! -f ~/Develop/dot-files/.p10k.zsh ]] || source ~/Develop/dot-files/.p10k.zsh
-
 # When MacOS run specific config
 if [[ `uname` == "Darwin" ]]; then
   # fzf
@@ -154,9 +139,15 @@ fi
 export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 
-# direnv: install the hook after p10k instant prompt
+# direnv: load project environments on cd
 if command -v direnv &> /dev/null; then
   emulate zsh -c "$(direnv hook zsh)"
 fi
 # claude code: native install (not brew) puts the binary in ~/.local/bin
 export PATH="$HOME/.local/bin:$PATH"
+
+# Prompt: config lives in this repo; keep this last so it sees the final PATH.
+export STARSHIP_CONFIG="$HOME/Develop/dot-files/.config/starship/starship.toml"
+if command -v starship &> /dev/null; then
+  eval "$(starship init zsh)"
+fi

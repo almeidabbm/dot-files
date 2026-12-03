@@ -92,7 +92,7 @@ Keys and a troubleshooting table in [`.config/tmux/CHEATSHEET.md`](.config/tmux/
 
 ## Shell
 
-Zsh with [oh-my-zsh](https://ohmyz.sh/) + [powerlevel10k](https://github.com/romkatv/powerlevel10k) prompt. Includes the git plugin, personal [Nix](https://nixos.org/) tools, [fzf](https://github.com/junegunn/fzf) integration, Go path setup, and bun completions.
+Zsh with [oh-my-zsh](https://ohmyz.sh/) + [Starship](https://starship.rs/) prompt, configured in [`.config/starship/starship.toml`](.config/starship/starship.toml). Includes the git plugin, personal [Nix](https://nixos.org/) tools, [fzf](https://github.com/junegunn/fzf) integration, Go path setup, and bun completions.
 
 ## Personal Nix tools
 
@@ -112,10 +112,9 @@ with a symlink. Open a new terminal to use the tools. The linked `.zshrc` puts
 personal tools on PATH before direnv loads project environments, so a project's
 flake can select its own versions.
 
-The flake also installs [nix-direnv](https://github.com/nix-community/nix-direnv), and `.zshrc` points
+The flake also installs [Starship](https://starship.rs/) and [nix-direnv](https://github.com/nix-community/nix-direnv), and `.zshrc` points
 `DIRENV_CONFIG` at [`.config/direnv`](.config/direnv), which loads it and hides direnv's
-log lines. Project flakes are cached, so entering a directory stays quiet and does
-not clash with the p10k prompt.
+log lines. Project flakes are cached, so entering a directory stays quiet.
 
 To update the tools:
 
@@ -134,7 +133,7 @@ this repository's configuration link; installed tools remain in the Nix profile.
 | --- | --- |
 | [Neovim](https://neovim.io/) >= 0.11 | Editor config |
 | [oh-my-zsh](https://ohmyz.sh/) | Shell config |
-| [powerlevel10k](https://github.com/romkatv/powerlevel10k) | Shell theme |
+| A [Nerd Font](https://www.nerdfonts.com/) | Prompt icons |
 | [Nix](https://nixos.org/download/) | Node, pnpm, and Python |
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finding |
 | [tmux](https://github.com/tmux/tmux) | Terminal multiplexing |
