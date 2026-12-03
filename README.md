@@ -22,7 +22,7 @@ Each piece installs on its own if you'd rather not touch your shell or editor:
 | `link-claude.sh` | `unlink-claude.sh` | `~/.claude/`, plus the shared `~/.agents/` links |
 | `link-codex.sh` | `unlink-codex.sh` | `~/.codex/`, plus the shared `~/.agents/` links |
 | `link-opencode.sh` | `unlink-opencode.sh` | `~/.config/opencode/`, plus the shared `~/.agents/` links |
-| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins and skills ([ponytail](https://github.com/DietrichGebert/ponytail), [Impeccable](https://impeccable.style), [Matt Pocock's skills](https://github.com/mattpocock/skills)), installed through each host's plugin CLI or the vendor's installer |
+| `link-plugins.sh` | `unlink-plugins.sh` | Third-party agent plugins and skills ([ponytail](https://github.com/DietrichGebert/ponytail), [Impeccable](https://impeccable.style), [Matt Pocock's skills](https://github.com/mattpocock/skills)), installed through each host's plugin CLI or the vendor's installer (Impeccable and Matt's skills also reach Cursor) |
 
 Every host script installs the shared `~/.agents/` links (skills for Codex and OpenCode). Only `unlink.sh` removes them, so uninstalling one host never breaks another.
 

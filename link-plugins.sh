@@ -61,7 +61,7 @@ else
 fi
 
 echo ""
-echo "🎨 Skills for Claude Code, Codex, and OpenCode..."
+echo "🎨 Skills for Claude Code, Codex, OpenCode, and Cursor..."
 if command -v npx >/dev/null; then
     # Old Impeccable shipped as separate skills (/polish, /critique, ...); the new one is a single /impeccable.
     OLD_IMPECCABLE=$(node -e 'try{const l=require(process.argv[1]);console.log(Object.keys(l.skills).filter(k=>l.skills[k].source==="pbakaus/impeccable").join(" "))}catch{}' "$HOME/.agents/.skill-lock.json")
@@ -69,8 +69,8 @@ if command -v npx >/dev/null; then
         # shellcheck disable=SC2086
         run "old Impeccable skills removed" npx -y skills remove -g -y $OLD_IMPECCABLE
     fi
-    run "impeccable" npx -y impeccable install --providers=claude,codex,opencode --scope=global --yes
-    run "matt pocock skills" npx -y skills add mattpocock/skills -g -a claude-code codex opencode --skill '*' -y
+    run "impeccable" npx -y impeccable install --providers=claude,codex,opencode,cursor --scope=global --yes
+    run "matt pocock skills" npx -y skills add mattpocock/skills -g -a claude-code codex opencode cursor --skill '*' -y
     echo "  📝 In Codex, open /hooks once and trust Impeccable's two checks"
     echo "  📝 Per repo: run /setup-matt-pocock-skills, and /impeccable init in UI projects"
 else
