@@ -1,6 +1,6 @@
 # PR Description
 
-The description is a set of claims, each backed by evidence a reviewer can check. Write it after the final commit and rewrite it whenever new commits are pushed, so it never describes code the diff no longer holds.
+The description is a set of claims, each backed by evidence a reviewer can check. Write it after the final commit and update the affected sections whenever new commits are pushed, so it never describes code the diff no longer holds.
 
 Keep the sections in this order and leave out any section with nothing to say:
 
@@ -25,7 +25,7 @@ Review order: commits that need reading first; mechanical commits marked skippab
 
 ## Proof
 
-**Verdict: PASS | PARTIAL | FAIL, n of m checks.** Measured on <head SHA> against <base SHA>.
+**Verdict: <verdict and tally from the proof>.** Tested on <revision>, with <baseline> for comparisons.
 
 - Each claim with its evidence: test name, CI run, replay, numbers table (base → head).
 - Before/after screenshots or a recording for UI changes.
@@ -35,6 +35,6 @@ Review order: commits that need reading first; mechanical commits marked skippab
 Rules:
 
 - Every sentence under Proof names its evidence. A claim with none moves to **Not covered**.
-- Proof compares base and head: the same checks, on both SHAs, with both named.
-- The PR is self-contained. The detailed proof and the risk map live in the private artifact or the project's state folder, which the PR never links, since its readers can't open them.
-- Images are hosted where every reader of the PR can open them.
+- For before-and-after claims, run the same check on the named base and head revisions. Label carried evidence with the revision actually tested.
+- Keep the PR self-contained. Follow the [risk map placement rules](SKILL.md#pull-requests) for the repository’s visibility. Keep private proof paths in the user handoff.
+- Use an approved image host accessible to the PR’s audience. When captures must stay private, publish the allowed verdict and keep the captures in the private proof.

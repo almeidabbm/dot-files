@@ -21,6 +21,10 @@ ok()   { echo "  ✅ $1"; ((pass++)); }
 bad()  { echo "  ❌ $1"; ((fail++)); }
 check() { if eval "$2"; then ok "$1"; else bad "$1"; fi; }
 
+echo "🧪 Agent skills"
+check "skill frontmatter loads" 'ruby "$DOTS/tests/skill-frontmatter.rb"'
+check "proof resolves current upstream per invocation" 'bash "$DOTS/tests/proof-source.sh"'
+
 echo "🧪 Nix configuration"
 mkdir -p "$HOME/.config/nix"
 printf 'keep\n' > "$HOME/.config/nix/local.conf"
