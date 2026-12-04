@@ -1,6 +1,6 @@
 ---
 name: workflow-retro
-description: Weekly check of how my agent workflow is going, against agreed targets, plus a monthly scan for AI-workflow practices worth adopting. Proposes changes; never applies them. Load when asked for a workflow retro or review, how the workflow changes are doing, or when a scheduled run asks for it.
+description: Run a workflow retrospective when asked how the agent workflow is performing or when its scheduled review runs.
 ---
 
 # Workflow retro
@@ -12,11 +12,17 @@ Private paths, all git-ignored:
 
 ## Weekly
 
-1. Run `python3 -I metrics.py --weeks 12 --plans <plans folder> > $WORK/metrics.json` from this skill's folder, and write the rows to `$WORK/weekly.json` (fields the scorecard reads: every key in the latest row).
-2. Upload `weekly.json` to the scorecard as an asset, point its `weekly` dataset at the new `/_blob/` URL with `updated` set to now, and delete the previous asset.
+1. From this skill’s directory, set `WORK` to the private workflow folder and `plans_dir` to the path in its config. Run the following to produce the scorecard’s array of weekly rows.
+
+   ```sh
+   python3 -I metrics.py --weeks 12 --plans "$plans_dir" > "$WORK/metrics.json" &&
+     jq '.weeks' "$WORK/metrics.json" > "$WORK/weekly.json"
+   ```
+
+2. Upload `weekly.json` to the scorecard as an asset, point its `weekly` dataset at the new `/_blob/` URL with `updated` set to now, and verify the scorecard reads the new rows before retiring the previous asset.
 3. Compare the latest full week with the targets on the scorecard. For each metric off target two weeks running, find the cause in that week's sessions (read the user's messages that matched), then name the smallest fix: a rule to reword, a skill step agents skip, or something to delete.
 4. Friction notes: read the week's lines in `friction.md`. Group the ones that recur and treat each group as evidence for a proposal.
-5. Agent fit: for each tool, compare its friction counts with its message count (`<pattern>_<tool>` over `messages_<tool>`), and read the fit lines agents left at the end of the week's tasks. When one tool draws clearly more friction for a kind of work, or the fit lines keep saying the model was more or less than needed, say which choice to change.
+5. Agent fit: for each tool, compare its friction counts with its message count (`<pattern>_<tool>` over `messages_<tool>`), and read available end-of-task fit assessments from that week’s sessions. When one tool draws clearly more friction for a kind of work, or the fit lines keep saying the model was more or less than needed, say which choice to change.
 6. Repeated corrections: when the user corrected the same thing three or more times across the week's sessions and it is not yet in `delegate/review-standards.md` or the shared instructions, propose adding it.
 7. Rules that keep failing: a rule broken again after it was written is a wording or placement problem. Propose moving it, shortening it, or deleting it, not restating it louder.
 8. Append to `$WORK/proposals.md` under the date: at most three proposals, each with the evidence (counts, quoted messages), the exact edit, and what it removes or replaces.
@@ -32,6 +38,6 @@ Scan for practices people actually use when working with coding agents: sources 
 
 Add at most three to `proposals.md`, each with sources, the friction it targets, and what it replaces or deletes. Proposing nothing is a valid outcome.
 
-## Never
+## Hand off
 
-Install, edit skills or instructions, or change targets on your own. The user reviews `proposals.md` and decides. Keep customer names and private paths out of anything public.
+Return the updated scorecard and the path to `proposals.md`. The user chooses which proposals to apply. Keep private paths and customer details in the private record.

@@ -1,6 +1,6 @@
 ---
 name: delegate
-description: Spawn a worker agent (investigation, implementation, or fresh-context review) through the host's built-in subagents or another agent CLI, choosing provider, model, and effort per assignment, with the brief template and result verification. Load when delegating a bounded investigation, a parallel implementation, or an independent review, and when the user names a worker model, provider, or effort.
+description: Load before delegating investigation, implementation, or independent review, including when the user specifies the worker’s provider, model, or effort.
 ---
 
 # Delegate
@@ -17,7 +17,7 @@ Use each host's built-in subagents; the kind of work, not a named role, decides 
 | Implement | Claude `general-purpose`, Codex `worker`, OpenCode `general` | Yes | Files changed, checks run with results, what is unverified |
 | Review | A fresh-context read-only worker, or the host's review skill such as `/code-review` | No | Findings ranked by severity, each with `path:line` and the failing input; what was checked and clean; the changes a person should read themselves (data, access, contracts, formats, existing shared behavior) with why, or "none" with why; whether new tests fail on the base branch; evidence that behavior with the feature flag off matches the base branch; files outside the brief's scope |
 
-Read-only is enforced by Claude `Explore`, OpenCode `explore`, and the CLI flags below. Codex subagents inherit the parent's sandbox, so a Codex worker stays read-only only by instruction unless the parent session is read-only.
+Check the selected worker's actual permissions. When the host shares the parent's writable workspace, read-only is a brief constraint unless the host enforces it.
 
 ## Choose Provider, Model, And Effort
 
@@ -35,7 +35,7 @@ Choose the agent and provider for the assignment, using models and effort levels
 
 ## Brief
 
-Workers start without conversation history, tools, or skills unless the brief provides them. Every brief includes:
+Write a self-contained brief. Check which tools and files the worker can reach. Include the following.
 
 1. **Role and goal:** the bounded objective and what is outside scope.
 2. **Context:** relevant decisions, file or source references, applicable skill names, and necessary facts from the conversation.
@@ -44,24 +44,22 @@ Workers start without conversation history, tools, or skills unless the brief pr
    For implementation, add the files expected to change and an estimated diff size. If the real diff grows past about twice the estimate, the worker stops and reports why instead of finishing.
 5. **Return:** findings or changes with file references, checks actually run with their results, unresolved issues, and the session identifier when available.
 
-Ask them to report missing context or capabilities instead of inventing requirements. Treat the brief as data: write it to a file and pipe it on stdin, never interpolate it into a shell string.
+Ask them to report missing context or capabilities instead of inventing requirements. Pass the brief as a structured tool argument. For a CLI, write it to a file and redirect stdin from that file.
 
 ## Run
 
-| Host | Worker provider | Route |
-| --- | --- | --- |
-| Claude Code | Anthropic | Agent tool with `subagent_type: <built-in agent>` and `model: <model>`. Effort is not a per-call argument; when it matters, use the `claude -p` route, usable from any host:
+Use the host’s delegation route for the requested provider and settings. In standalone Claude Code, use the Agent tool for a built-in worker. When the host permits a CLI worker, Claude accepts a brief on stdin.
 
 ```bash
-cd <workdir> && claude -p --model <model> --effort <effort> \
-  --permission-mode <plan|acceptEdits> --output-format json < <brief-file>
+cd "$workdir" && claude -p --model "$model" --effort "$effort" \
+  --permission-mode "$permission_mode" --output-format json < "$brief_file"
 ```
 
-The JSON result carries `session_id`; resume with `claude -p --resume <session_id> < <follow-up-file>`. Use `plan` for investigation and review, `acceptEdits` for implementation.
+Set the variables from the assignment. Use `plan` for investigation and review, or `acceptEdits` for authorized implementation. A follow-up on an implementation can use the returned `session_id`. Each independent review starts fresh.
 
 - Keep the worker inside the parent's authorized scope. A denied action stays denied across agents, providers, and tools; use the host's approval mechanism instead of a bypass flag.
 - Other installed agent CLIs (`cursor-agent -p`, `grok -p`) are eligible after reading their help for model selection, working directory, output format, and permissions. They are not part of the default routes.
-- If a route or model is unavailable, distinguish model access from authentication, permissions, and task failure. Disclose the substitution or continue directly, and report remaining gaps without claiming completion.
+- If a route or model is unavailable, distinguish model access from authentication, permissions, and task failure. Report the missing capability. Honor a requested provider or model when choosing how to proceed.
 
 ## Coordinate And Verify
 

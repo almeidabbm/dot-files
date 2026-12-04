@@ -1,6 +1,6 @@
 ---
 name: git-workflow
-description: Personal Git conventions for trunk sync, single-PR features split into layered commits, when a change needs its own PR, worktrees under .worktrees/, and PR submission with a risk map. Load before starting implementation (trunk sync comes first), before the first branch, commit, worktree, or PR operation in a task, and when a rebase fails.
+description: Load before implementation or the first branch, worktree, commit, or PR operation, and when a rebase fails.
 ---
 
 # Git Workflow
@@ -37,14 +37,14 @@ If the repository has a release-safety or compatibility check, its verdict decid
 
 ## Pull Requests
 
-- Open with `gh pr create`. Read [`PR.md`](PR.md) before writing the description: it holds the structure (why, what to know first, change outline, proof with a verdict and what was not covered) and the rules for evidence.
+- Use the host’s PR creation tool or `gh pr create`. Read [`PR.md`](PR.md) before writing the description: it holds the structure (why, what to know first, change outline, proof with a verdict and what was not covered) and the rules for evidence.
 - Every PR has a **risk map**: each commit in a catastrophic layer, what could go wrong, and how it was verified. Every other layer gets one line naming its evidence (tests, screenshots, eval run). The repository's own list of catastrophic paths, when it has one, extends the defaults in `LAYERS.md`.
 - In a private repository the risk map leads the description. In a public one it stays in the project's private state folder (`project-state` skill), and the PR carries only the review order.
 - Point the fresh-context review agent at the risk map and the risky commits, not the whole diff.
 
 ## Stacks (opt-in)
 
-Use `gh stack` only when the user asks for stacked PRs. Check `gh extension list | grep -q gh-stack` and read `gh stack --help`; exit code `9` means the repository does not support stacking, so say so and fall back to dependent branches with `gh pr create --base <parent-branch>`.
+Use `gh stack` only when the user asks for stacked PRs. Check `gh stack --help` for availability. If the stack command or repo cannot support the requested operation, report why and use dependent PRs targeting their parent branches.
 
 ## Worktrees
 
