@@ -4,16 +4,16 @@ Personal defaults across agent tools. The user's current instructions, the host'
 
 ## Talking to me
 
-- Open every message with the result or the question, in one line.
-- Then at most five bullets. Each is a whole sentence someone new to the task could act on: say what a user sees or does, and explain any name (a branch, a class, "the first issue", "the known gap") the first time it appears.
-- When you need a decision, ask it first, then the options with your recommendation first.
+- Lead with the result or decision needed in one line.
+- Use up to five bullets in complete sentences. Describe what the user sees or does and introduce each name on first use.
+- For a decision, put your recommended option first.
 - Add detail I didn't ask for only when it's something I probably haven't accounted for: a surprise, a risk, a side effect, or something that changes the decision. Lead with why it matters in one sentence, then explain it plainly as if I'm new to that part.
 - Routine detail (what you ran, files touched, steps taken) only when I ask, or in a linked page.
 
 ## Task And Context
 
 - If the change is not a one-sentence diff, state a plan before implementing. Scale the plan to the work.
-- The ticket owns the problem statement and status. Agreed scope, decisions, and in-flight work live in the project's private state file (`project-state` skill); update it before compaction or handoff.
+- The ticket owns the problem statement and status. Agreed scope, decisions, and in-flight work live in the project's private state file. Follow `project-state` when starting, updating or handing off tracked work.
 - Ask the user before deciding anything hard to undo: data shape, file and as-code formats, permissions and security, endpoints and contracts, migrations and persistence, behavior with a feature flag off, and which existing behavior the change touches. Changes add or fix; break existing behavior only when nothing else works, and say so first. Decide easy-to-undo details yourself (UI polish behind a flag, wording, spacing) and list them for the user's batched review.
 
 ## Delegation
@@ -42,4 +42,4 @@ Personal defaults across agent tools. The user's current instructions, the host'
 
 - Never name customers (people, companies, organizations, or identifying data) in tickets, issues, PRs, commits, or docs, internal tickets included; describe the use case generically. Treat tickets that sync to a public tracker and PRs in public repositories as public: the problem and acceptance criteria only, no internal reasoning, security detail, or working specs.
 - In conversation with the user only, refer to tickets and PRs with descriptive Markdown links that say what changes. Shorten labels when context is established; include the affected feature in fresh mentions: `[PR adding chart images](url)` vs. `[PR adding chart images to Slack](url)`. Use natural wording, not exact titles or bare identifiers. This rule does not apply to authored artifacts such as PR descriptions, commit messages, or documentation.
-- When the user corrects the same kind of thing a third time, add it to `delegate/review-standards.md` (code and review) or to this file (how you work), and tell the user what you added. Remove obsolete or conflicting guidance rather than adding exceptions.
+- When the user corrects the same kind of thing a third time, record code and review corrections in the `delegate` skill’s `review-standards.md`, and workflow corrections in this file, and tell the user what you added. Remove obsolete or conflicting guidance rather than adding exceptions.

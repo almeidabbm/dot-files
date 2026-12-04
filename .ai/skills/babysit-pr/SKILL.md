@@ -1,6 +1,6 @@
 ---
 name: babysit-pr
-description: Shepherd an open PR to merge — watch CI, fix failures, answer and resolve review threads, then merge once the gate passes. Load when the user says to merge, land, or babysit a PR, or names an extra merge condition.
+description: Load when asked to monitor, babysit, land, or merge an open PR, including requests with extra merge conditions.
 ---
 
 # Babysit PR
@@ -19,26 +19,15 @@ End-to-end test jobs may be left pending only when every file the PR changes is 
 ## Start
 
 - Identify the PR (`gh pr view --json number,headRefName,baseRefName,mergeStateStatus,reviewDecision`) and work in its branch checkout.
-- Read the merge methods the repo allows (`gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`); when several are allowed, match recent merges on the base branch.
+- In merge mode, read the allowed merge methods with `gh repo view --json squashMergeAllowed,mergeCommitAllowed,rebaseMergeAllowed`. Match recent merges when several are available.
 
 ## Loop
 
 Each round, until the gate passes or a stop condition fires:
 
-1. **Wait** for checks to finish: `gh pr checks <pr> --watch`. In Claude Code run it in the background and act on its notification; elsewhere run it in the foreground. Avoid tight polling.
-2. **Failed check**: read the cause (`gh run view <run-id> --log-failed`).
-   - Caused by the PR: fix it, run the related checks locally, commit, push.
-   - Flaky (passes on rerun, unrelated to the diff): rerun once with `gh run rerun <run-id> --failed`.
-   - Also failing on the base branch: stop and report.
-3. **Review threads**: list unresolved ones:
-
-   ```bash
-   gh api graphql -F owner=<owner> -F repo=<repo> -F pr=<number> -f query='
-     query($owner:String!,$repo:String!,$pr:Int!){repository(owner:$owner,name:$repo){pullRequest(number:$pr){
-       reviewThreads(first:100){nodes{id isResolved path line comments(first:20){nodes{author{login} body}}}}}}}'
-   ```
-
-   Each thread ends fixed or answered: fix what is valid; otherwise reply with the reason (the behavior is intended, the finding is wrong, out of scope). Resolve bot threads after fixing or answering; leave a human reviewer's thread for them to resolve unless they asked you to.
+1. **Check the gate.** Inspect the current head, checks and review threads. Handle actionable failures or comments now. When waiting is the only remaining work, use the host’s PR watcher. In standalone CLI sessions use `gh pr checks --watch` for pending CI.
+2. **Failed check.** Read the failed job’s log. Fix a PR-caused failure, run the related checks, commit and push. For a suspected flake, rerun the failed jobs once and record the outcome. If the same check fails on the base, report the base failure.
+3. **Review threads.** Fetch every page of unresolved threads through the host or GitHub’s GraphQL API. Read the full discussion before acting. Fix valid findings and explain disputed or out-of-scope ones. Resolve bot threads after fixing or answering. Human reviewers resolve their threads unless they ask you to do it.
 4. **Behind base**: sync per `git-workflow`.
 
 A push restarts CI, so the next round waits again.
@@ -56,4 +45,4 @@ When the gate passes on the current head commit, merge pinned to it: `gh pr merg
 
 ## Report
 
-The merge commit, each fix pushed with the check or thread it addressed, threads answered without a change and why, reruns, and anything left open.
+The gate result and, in merge mode, the confirmed merge commit. Include each fix pushed with the check or thread it addressed, threads answered without a change and why, reruns, and anything left open.

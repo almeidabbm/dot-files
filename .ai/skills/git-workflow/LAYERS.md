@@ -29,11 +29,11 @@ Fail quietly or only at scale. Verify with evidence; read the code where the evi
 | Layer | Covers | Fails as | Review by |
 | --- | --- | --- | --- |
 | `ui` | Components, pages, copy | Visible and quickly reverted | Screenshots or the running app |
-| `observability` | Logging, metrics, product analytics | Personal data in logs or events | Skim for what is recorded |
+| `observability` | Logging, metrics, product analytics | Missing signals or personal data in events | Inspect the recorded fields and who can read them |
 
 ## Skippable
 
 | Layer | Covers | Review by |
 | --- | --- | --- |
-| `mechanical` | Renames, moves, codegen, formatting, lockfiles, dependency bumps | Confirming it was generated, not hand-edited, and changes no behaviour |
+| `mechanical` | Renames, moves, codegen, formatting, lockfiles, dependency bumps | Confirming behaviour is unchanged and generated output matches its source |
 | `tooling` | CI, build, dev scripts, infrastructure as code | The pipeline running green |
