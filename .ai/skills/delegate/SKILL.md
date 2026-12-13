@@ -24,7 +24,9 @@ Check the selected worker's actual permissions. When the host shares the parent'
 Choose the agent and provider for the assignment, using models and effort levels supported by the current host or CLI. Honor the user's explicit model, tool, quality, speed, and usage preferences. Select from current availability rather than a model list cached in this skill.
 
 - Match capability and cost to the task. Use the model's default effort unless the assignment warrants an override; increase effort or capability when evidence shows the first choice was insufficient.
-- Prefer the native route when both providers fit. Use another provider when it better fits the assignment or the user requests it. An independent review does not require a different provider.
+- Investigate on the native route unless another provider fits better or the user requests it.
+- Implement on whichever provider fits. When several fit and their usage limits are visible, choose the one with more of its weekly limit left.
+- Review on a different provider from the implementer's. If none is available, use a different model and say so in the verdict.
 - Check the actual model when the tool reports it; aliases can resolve differently across hosts and accounts. Use an exact model ID when that distinction matters.
 - Briefly explain what is delegated and why. Mention model and effort only when requested or when the choice involves a meaningful tradeoff.
 
