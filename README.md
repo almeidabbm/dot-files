@@ -61,8 +61,6 @@ At the start of each task, read and follow ~/Develop/dot-files/.ai/shared-instru
 
 Cursor's global User Rules apply to Agent chat, not Tab or inline editing ([Cursor rules](https://cursor.com/docs/rules)). The `link-*.sh` scripts install the shared rules for the three tools in the table only. For Cursor they set up MCP servers (`link-mcp.sh`), ponytail's hooks, Impeccable, and Matt Pocock's skills (`link-plugins.sh`), and the shared `~/.agents/skills/` links reach it too; the rules still need the User Rules pointer above. They do not configure Grok.
 
-The [research and audit notes](docs/ai-workflow-research.md) record the evidence, including a one-day transcript baseline taken before moving procedures into skills. To evaluate a rule change, use a small direct edit, an independent investigation, and a scoped implementation/review task, and check whether the skill actually loaded and which worker, provider, and model were chosen.
-
 ---
 
 ## Neovim
