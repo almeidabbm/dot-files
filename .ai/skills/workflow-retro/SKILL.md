@@ -40,4 +40,4 @@ Add at most three to `proposals.md`, each with sources, the friction it targets,
 
 ## Hand off
 
-Return the updated scorecard and the path to `proposals.md`. The user chooses which proposals to apply. Keep private paths and customer details in the private record.
+Return the updated scorecard and the path to `proposals.md`. The user chooses which proposals to apply.

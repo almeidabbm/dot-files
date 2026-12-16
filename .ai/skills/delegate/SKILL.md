@@ -23,17 +23,12 @@ Check the selected worker's actual permissions. When the host shares the parent'
 
 Choose the agent and provider for the assignment, using models and effort levels supported by the current host or CLI. Honor the user's explicit model, tool, quality, speed, and usage preferences. Select from current availability rather than a model list cached in this skill.
 
-- Match capability and cost to the task. Use the model's default effort unless the assignment warrants an override; increase effort or capability when evidence shows the first choice was insufficient.
+- Use the model's default effort unless the assignment warrants an override; increase effort or capability when evidence shows the first choice was insufficient.
 - Investigate on the native route unless another provider fits better or the user requests it.
 - Implement on whichever provider fits. When several fit and their usage limits are visible, choose the one with more of its weekly limit left.
 - Review on a different model from the implementer's, on any available provider, preferring Codex or Claude, at high effort. Spread several reviewers across models.
 - Check the actual model when the tool reports it; aliases can resolve differently across hosts and accounts. Use an exact model ID when that distinction matters.
-- Briefly explain what is delegated and why. Mention model and effort only when requested or when the choice involves a meaningful tradeoff.
-
-## Decide
-
-- Work that touches anything hard to undo (the list in the shared instructions) is settled with the user before an implementer starts: grill the open questions, write the spec and its vertical slices to the project's state folder (`project-state` skill), then run one worker or session per slice. Slices are never created as tracker sub-issues. UI work behind a feature flag can skip this and iterate on options instead.
-- When the assignment is to draft a specification, give an investigation the problem and open questions; give an implementation the agreed behavior and acceptance criteria. Keep unresolved product decisions visible to the user.
+- Mention model and effort to the user only when requested or when the choice involves a meaningful tradeoff.
 
 ## Brief
 
@@ -46,6 +41,8 @@ Write a self-contained brief. Check which tools and files the worker can reach. 
    For implementation, add the files expected to change and an estimated diff size. If the real diff grows past about twice the estimate, the worker stops and reports why instead of finishing.
 5. **Return:** findings or changes with file references, checks actually run with their results, unresolved issues, and the session identifier when available.
 
+For a spec in progress, give an investigation the problem and open questions; give an implementation the agreed behavior and acceptance criteria (the spec itself follows `project-state`). Keep unresolved product decisions visible to the user.
+
 Ask them to report missing context or capabilities instead of inventing requirements. Pass the brief as a structured tool argument. For a CLI, write it to a file and redirect stdin from that file.
 
 ## Run
@@ -53,15 +50,17 @@ Ask them to report missing context or capabilities instead of inventing requirem
 Use the host’s delegation route when it reaches the chosen provider, model and effort. Otherwise run that provider’s CLI non-interactively, reading its help for model, effort, working directory, permissions and output format. Run investigation and review read-only, and implementation with edits only when authorized. A follow-up on an implementation can resume its session. Each independent review starts fresh.
 
 - Keep the worker inside the parent's authorized scope. A denied action stays denied across agents, providers, and tools; use the host's approval mechanism instead of a bypass flag.
-- If a route or model is unavailable, distinguish model access from authentication, permissions, and task failure. Report the missing capability. Honor a requested provider or model when choosing how to proceed.
+- If a route or model is unavailable, report which capability is missing (model access, authentication, permissions). Honor a requested provider or model when choosing how to proceed.
 
 ## Coordinate And Verify
 
 - Parallelize independent work. Assign disjoint write ownership; use separate worktrees when edits, Git state, or build artifacts can interfere. Sequence work when isolation would cost more than it saves.
 - Keep branch changes, commits, pushes, and integration with the parent unless explicitly assigned. Git operations follow the `git-workflow` skill.
-- Do independent work or wait while a worker runs; collect required results before dependent decisions.
 - Review actual diffs and source evidence against the brief. Reuse valid test evidence, run missing checks, and recheck affected behavior after integration.
-- For an independent review, give the worker the spec, diff, estimate when available, repo rules and [review standards](review-standards.md). Leave out the implementer’s reasoning. Have the worker trace the changed behaviour through its callers, choose checks for its likely failure modes, and report findings that affect correctness or the spec. If the evidence supports the change, a clean review is sufficient. Every review round, re-reviews of fixes included, uses new workers; never resume or message an earlier reviewer. After three review-and-fix rounds, step back and reconsider the approach instead of another round. When several reviewers ran, merge their reports into one verdict for the user: each reviewer's model and effort, what to read yourself (or nothing), the test link, and any disagreement between reviewers.
-- When a worker's result is off course, restart it from the last good commit with a corrected brief rather than patching its output; patch only when the fix is small and clear.
+- **Independent review**
+  - Inputs: the spec, diff, estimate when available, repo rules and [review standards](review-standards.md). The implementer's reasoning stays out.
+  - Method: the worker traces the changed behaviour through its callers, chooses checks for its likely failure modes, and reports findings that affect correctness or the spec. A clean review is a valid result.
+  - Rounds: every round, re-reviews of fixes included, uses new workers. After three review-and-fix rounds, reconsider the approach instead of starting a fourth.
+  - Verdict: merge several reviewers' reports into one for the user: each reviewer's model and effort, what to read yourself (or nothing), the test link, and any disagreement.
+- When a worker fails or goes off course, inspect its output and partial changes, then restart from the last good commit with a corrected brief, model, or effort; patch its output only when the fix is small and clear. After repeated failure, reassess the approach.
 - When the implementation approach is genuinely uncertain, run two or three workers on the same brief in separate worktrees and keep the best, then delete the rest. Skip this when the approach is clear; it multiplies cost.
-- If a worker fails, inspect its output and partial changes before retrying. Correct the brief, execution problem, model, or effort; after repeated failure, reassess the approach instead of relaunching the same task.

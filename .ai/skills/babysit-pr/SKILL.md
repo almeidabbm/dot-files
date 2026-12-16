@@ -39,7 +39,7 @@ When the gate passes on the current head commit, merge pinned to it: `gh pr merg
 ## Stop and ask
 
 - A reviewer requests changes that need a product or design decision.
-- Three fix rounds without the gate passing; reconsider the approach rather than a fourth round.
+- Three fix rounds without the gate passing (the `delegate` round limit).
 - A rebase conflicts: show the conflicts.
 - The merge would need `--admin`, a skipped check, or a bypassed branch protection.
 

@@ -21,7 +21,7 @@ A feature ships as one PR; its commits are the review units. Each commit is one 
 - Order commits by blast radius: mechanical prep first, then the catastrophic layers (data, access, domain logic, contracts), then the rest, UI last. A reviewer reads from the top and stops once the risk is behind them.
 - Every commit builds and passes the related checks on its own. Tests travel in the commit whose code they cover.
 - Mechanical changes (renames, moves, codegen, formatting, lockfiles, dependency bumps) get their own commits with no behaviour change, so the reviewer can skip them.
-- Subject: Conventional Commit, scope is the feature. Body: why, then what breaks if this commit is wrong. Last line, a trailer naming the layer: `Layer: data`.
+- Subject scope is the feature. Body: after the why, what breaks if this commit is wrong. Last line, a trailer naming the layer: `Layer: data`.
 - For a larger feature, propose the commit plan (layer, one-line intent) before implementing so the user can adjust scope.
 - Review fixes land as new commits with their own Conventional Commit subject, so "changes since last review" stays readable. Don't rewrite pushed history to fold them in.
 

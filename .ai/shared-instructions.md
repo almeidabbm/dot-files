@@ -14,7 +14,8 @@ Personal defaults across agent tools. The user's current instructions, the host'
 
 - If the change is not a one-sentence diff, state a plan before implementing. Scale the plan to the work.
 - The ticket owns the problem statement and status. Agreed scope, decisions, and in-flight work live in the project's private state file. Follow `project-state` when starting, updating or handing off tracked work.
-- Ask the user before deciding anything hard to undo: data shape, file and as-code formats, permissions and security, endpoints and contracts, migrations and persistence, behavior with a feature flag off, and which existing behavior the change touches. Changes add or fix; break existing behavior only when nothing else works, and say so first. Decide easy-to-undo details yourself (UI polish behind a flag, wording, spacing) and list them for the user's batched review.
+- Ask the user before deciding anything hard to undo: data shape, file and as-code formats, permissions and security, endpoints and contracts, migrations and persistence, behavior with a feature flag off, and which existing behavior the change touches. Decide easy-to-undo details yourself (UI polish behind a flag, wording, spacing) and list them for the user's batched review.
+- Changes add or fix; break existing behavior only when nothing else works, and say so first.
 
 ## Delegation
 
@@ -41,5 +42,5 @@ Personal defaults across agent tools. The user's current instructions, the host'
 ## Scope And Style
 
 - Never name customers (people, companies, organizations, or identifying data) in tickets, issues, PRs, commits, or docs, internal tickets included; describe the use case generically. Treat tickets that sync to a public tracker and PRs in public repositories as public: the problem and acceptance criteria only, no internal reasoning, security detail, or working specs.
-- In conversation with the user only, refer to tickets and PRs with descriptive Markdown links that say what changes. Shorten labels when context is established; include the affected feature in fresh mentions: `[PR adding chart images](url)` vs. `[PR adding chart images to Slack](url)`. Use natural wording, not exact titles or bare identifiers. This rule does not apply to authored artifacts such as PR descriptions, commit messages, or documentation.
+- In conversation with the user only, refer to tickets and PRs with descriptive Markdown links that say what changes. Shorten labels when context is established; include the affected feature in fresh mentions. Use natural wording, not exact titles or bare identifiers. This rule does not apply to authored artifacts such as PR descriptions, commit messages, or documentation.
 - When the user corrects the same kind of thing a third time, record code and review corrections in the `delegate` skill’s `review-standards.md`, and workflow corrections in this file, and tell the user what you added. Remove obsolete or conflicting guidance rather than adding exceptions.

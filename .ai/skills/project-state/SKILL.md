@@ -33,6 +33,10 @@ Reach for a link to the ticket or PR wherever a status, assignee, check count or
 
 Tracker writes can reach people outside the team: synced public issues, integrations that post to customer channels, watchers. Before assigning, starting, or commenting on a ticket, check what it is linked to, and ask the user when a write would notify anyone outside the team.
 
+## Specs
+
+Work that touches anything hard to undo (the list in the shared instructions) is settled with the user before implementation starts: grill the open questions, write the spec and its vertical slices beside `STATE.md`, then run one worker or session per slice. Slices stay in this folder, out of the tracker. UI work behind a feature flag can skip this and iterate on options instead.
+
 ## STATE.md
 
 ```markdown
