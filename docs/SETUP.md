@@ -2,11 +2,10 @@
 
 Getting a machine from nothing to a working shell, editor, and agent tooling.
 
-Three parts, each usable on its own:
+Two parts, each usable on its own:
 
 1. [The machine](#the-machine) — clone, link, verify
 2. [Git and GitHub](#git-and-github) — identity, defaults, auth, keys
-3. [Working in a stack](#working-in-a-stack) — optional stacked PRs
 
 ---
 
@@ -29,7 +28,6 @@ Dependencies worth having before you start:
 
 ```bash
 brew install git gh tmux
-gh extension install github/gh-stack
 ```
 
 If `~/.local/bin` is not on your `PATH`, add it to `.zshrc` (the linked `.zshrc` already
@@ -125,178 +123,3 @@ Host github.com
   UseKeychain yes
   IdentityFile ~/.ssh/id_ed25519
 ```
-
-### 5. The `gh stack` extension
-
-Stacked pull requests are native to GitHub, delivered as a `gh` extension:
-
-```bash
-gh extension install github/gh-stack
-gh extension list | grep -q gh-stack && echo "installed"
-gh stack --version
-```
-
-The shared workflow rules in `.ai/shared-instructions.md` and the `git-workflow` skill
-in `.ai/skills/git-workflow/` default to one PR per feature, split into layered commits;
-they use this extension only when you ask for a stack. They cover commits
-(Conventional Commits, no `Co-Authored-By` trailers), worktrees under `.worktrees/`,
-and when a change needs its own PR — but deliberately state **no branch policy**. Each repository owns that, through its own `AGENTS.md`/`CLAUDE.md`, branch
-protection, or CI. Follow what the repository states rather than assuming a rule it has
-not written down.
-
----
-
-## Working in a stack
-
-Optional: agents work in one PR per feature unless you ask for a stack. A stack is a chain of branches where each one is based on the one below it, and each
-becomes its own pull request. The bottom branch targets trunk; every other branch targets
-its parent. Small, reviewable PRs without waiting for the one below to merge.
-
-### Starting a stack
-
-From trunk, for new work:
-
-```bash
-gh stack init my-feature                     # one branch on the default branch
-gh stack init auth-layer api-routes ui       # a multi-layer stack in one command
-gh stack init --base develop my-feature      # a non-default trunk
-```
-
-`gh stack init` adopts branches that already exist and creates the ones that do not, so
-the same command turns loose branches into a stack. Pass them **bottom to top** — the
-first argument sits on trunk, each subsequent one on its predecessor:
-
-```bash
-gh stack init feat/auth feat/api feat/ui
-```
-
-### Adding layers and moving around
-
-```bash
-gh stack add my-next-layer                   # new branch on top of the current stack
-gh stack add -Am "feat: add token refresh" auth-refresh   # stage all, commit, branch
-gh stack add -m "fix: correct login redirect"             # branch name from the message
-```
-
-| Command | What it does |
-| --- | --- |
-| `gh stack view` | the stack with PR status per branch |
-| `gh stack view --short` | one line per branch |
-| `gh stack switch` | interactive picker across the stack |
-| `gh stack up` / `gh stack down` | one layer further from / closer to trunk |
-| `gh stack top` / `gh stack bottom` | the extremes |
-| `gh stack trunk` | back to the trunk branch |
-| `gh stack checkout <n\|pr-url\|branch>` | check out a stack, fetching it if it is only on GitHub |
-
-### Submitting
-
-```bash
-gh stack submit           # interactive editor: pick branches, write titles, submit
-gh stack submit --auto    # skip the editor, auto-generated titles
-gh stack submit --open    # mark new and existing PRs ready for review
-```
-
-Draft state depends on how you submit. In the interactive editor new PRs default to ready
-for review, with a "CREATE AS" toggle per PR. Non-interactively — `--auto`, or any
-non-TTY such as an agent session or CI — **new PRs are created as drafts** unless you pass
-`--open`. If you submit from a script and the PRs come out as drafts, that is why.
-
-`submit` pushes every branch, creates or updates the PRs, fixes up base branches, and
-links them into a stack on GitHub.
-
-### Staying in sync
-
-```bash
-gh stack sync            # fetch, cascade-rebase, push atomically, sync PR state
-gh stack sync --prune    # also delete local branches for merged PRs
-```
-
-`sync` never opens pull requests; it only links ones that already exist. If it detects a
-rebase conflict it restores every branch to its original state and tells you to run
-`gh stack rebase` to resolve interactively.
-
-For rebasing alone:
-
-```bash
-gh stack rebase              # the whole stack
-gh stack rebase --downstack  # trunk up to the current branch
-gh stack rebase --upstack    # the current branch up to the top
-gh stack rebase --no-trunk   # inter-branch only, no fetch or trunk rebase
-```
-
-### Amending a branch mid-stack
-
-`gh stack modify` is the interactive **restructure** UI — drop, fold, reorder, rename. It
-is not an amend, and it requires a clean working tree, linear history, and no rebase in
-progress.
-
-To change a commit on a branch partway up the stack:
-
-```bash
-git commit --amend
-gh stack rebase --upstack
-```
-
-The amend rewrites the current branch; `--upstack` carries the new tip into every layer
-above it. Without the rebase, the branches above still point at the old commit.
-
-### When a rebase conflicts
-
-Stop. Show the conflicts and let a human decide:
-
-```bash
-git status                       # conflicted paths
-gh stack rebase --continue       # after resolving
-gh stack rebase --abort          # restore every branch
-```
-
-Do not guess through a stack conflict. The same resolution replays up the stack via
-`rerere`, so a wrong call propagates through every layer above it.
-
-### Fallbacks when stacking is unavailable
-
-Stacking is enabled per repository. A `gh stack` command that exits with code `9` means
-stacked pull requests are not turned on for that repository.
-
-| Stacked | Fallback |
-| --- | --- |
-| `gh stack init <branch>` | `git checkout -b <branch>` |
-| `gh stack view` | `git log --oneline --graph --decorate --all -20` |
-| `gh stack submit` | `gh pr create --base <parent-branch>`, once per branch, in stack order |
-| `gh stack sync` / `rebase` | `git fetch origin`, then rebase each child branch by hand |
-| amend + `rebase --upstack` | `git commit --amend`, then rebase each downstream branch by hand |
-
-Say so explicitly when you fall back: downstream branches will **not** be rebased
-automatically, and the PRs will **not** appear as a linked stack on GitHub. Both are
-manual from then on.
-
-### Worked example: four branches adopted into one stack
-
-This repository's documentation work landed exactly this way. Four branches already
-existed with their commits; they were adopted bottom to top and submitted in one pass:
-
-```bash
-git checkout main && git pull --rebase
-
-gh stack init \
-  docs/harness-guide \
-  chore/drop-trunk-guard \
-  docs/simplify-readme \
-  feat/tmux-config
-
-gh stack view --short
-gh stack submit --open
-```
-
-The resulting chain, each PR based on the one below it:
-
-| PR | Branch | Base |
-| --- | --- | --- |
-| #29 | `feat/tmux-config` | `docs/simplify-readme` |
-| #28 | `docs/simplify-readme` | `chore/drop-trunk-guard` |
-| #27 | `chore/drop-trunk-guard` | `docs/harness-guide` |
-| #26 | `docs/harness-guide` | `main` |
-
-Reviewers see four small PRs instead of one sprawling diff, and GitHub shows the stack on
-each. When #26 merges, `gh stack sync --prune` rebases the rest onto the new trunk, drops
-the merged local branch, and repoints #27 at `main`.

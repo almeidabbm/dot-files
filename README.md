@@ -6,7 +6,7 @@
 
 ## Quick start
 
-New machine? [`docs/SETUP.md`](docs/SETUP.md) walks through git, GitHub, and optional stacked PRs.
+New machine? [`docs/SETUP.md`](docs/SETUP.md) walks through git and GitHub.
 
 ```bash
 git clone <repo-url> ~/Develop/dot-files
@@ -26,7 +26,7 @@ Each piece installs on its own if you'd rather not touch your shell or editor:
 
 Every host script installs the shared `~/.agents/` links (skills for Codex and OpenCode). Only `unlink.sh` removes them, so uninstalling one host never breaks another.
 
-Check an install with `./doctor.sh` (read-only, runs every check and exits non-zero if any failed) or `./list-symlink.sh`. Run `./tests/run.sh` after changing the link scripts.
+Check an install with `./doctor.sh` (read-only, runs every check and exits non-zero if any failed). Run `./tests/run.sh` after changing the link scripts.
 
 ---
 
@@ -135,6 +135,6 @@ this repository's configuration link; installed tools remain in the Nix profile.
 | [Nix](https://nixos.org/download/) | Node, pnpm, and Python |
 | [fzf](https://github.com/junegunn/fzf) | Fuzzy finding |
 | [tmux](https://github.com/tmux/tmux) | Terminal multiplexing |
-| [GitHub CLI](https://cli.github.com/) + `gh stack` | PRs; optional stacked PRs |
+| [GitHub CLI](https://cli.github.com/) | PRs |
 | [Claude Code](https://docs.anthropic.com/en/docs/claude-code) | Claude integration |
 | [Codex](https://developers.openai.com/codex/) | Codex integration |
