@@ -4,7 +4,7 @@
 Counts only sessions a person drove: worker, reviewer, scheduled, and approval
 sessions are skipped. Prints JSON: one row per ISO week.
 
-    python3 -I metrics.py [--weeks 10] [--plans <private plans folder>] > metrics.json
+    python3 -I metrics.py [--weeks 10] > metrics.json
     python3 -I metrics.py --self-test
 """
 import datetime as dt
@@ -107,20 +107,7 @@ def week_of(ts):
     return f"{iso[0]}-W{iso[1]:02d}"
 
 
-def plan_counts(plans):
-    """Weekly sync packs written and pitches in them, by the week in each pack's file name."""
-    counts = defaultdict(lambda: defaultdict(int))
-    for path in glob.glob(os.path.join(plans, "weekly-sync", "*.md")):
-        m = re.match(r"(\d{4}-\d{2}-\d{2})", os.path.basename(path))
-        if not m:
-            continue
-        week = week_of(dt.datetime.fromisoformat(m.group(1)))
-        counts[week]["sync_packs"] += 1
-        counts[week]["pitches"] += bool(re.search(r"^#+\s*Pitch", open(path).read(), re.M))
-    return counts
-
-
-def summarize(sessions, extra=None):
+def summarize(sessions):
     seen, weeks = set(), defaultdict(lambda: defaultdict(float))
     hourly = defaultdict(set)  # (date, hour) -> session ids with a human message
     for sid, (tool, msgs) in enumerate(sessions):
@@ -156,8 +143,6 @@ def summarize(sessions, extra=None):
     peaks = defaultdict(list)
     for (day, _), ids in hourly.items():
         peaks[week_of(dt.datetime.combine(day, dt.time()))].append(len(ids))
-    for week, values in (extra or {}).items():
-        weeks[week].update(values)
     current = week_of(dt.datetime.now(dt.timezone.utc))
     rows = []
     for week in sorted(weeks):
@@ -200,7 +185,6 @@ if __name__ == "__main__":
     cutoff = (dt.datetime.now() - dt.timedelta(weeks=weeks)).timestamp()
     sessions = list(claude_sessions(cutoff)) + list(codex_sessions(cutoff)) + list(cursor_sessions(cutoff))
     sessions.sort(key=lambda s: s[1][0][0] if s[1] else dt.datetime.max.replace(tzinfo=dt.timezone.utc))
-    plans = sys.argv[sys.argv.index("--plans") + 1] if "--plans" in sys.argv else None
-    rows = summarize(sessions, plan_counts(plans) if plans else None)
+    rows = summarize(sessions)
     json.dump({"generated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="minutes"),
                "weeks": rows}, sys.stdout, indent=1)

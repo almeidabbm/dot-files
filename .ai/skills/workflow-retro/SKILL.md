@@ -8,14 +8,14 @@ description: Run a workflow retrospective when asked how the agent workflow is p
 Private paths, all git-ignored:
 
 - `WORK=~/Develop/dot-files/.local/workflow/` holds `metrics.json`, `weekly.json`, `proposals.md`, `config.md`, and `friction.md` (the user's one-line notes on what annoyed them).
-- `config.md` names the scorecard artifact's URL and the plans folder (`project-state` skill) to count weekly sync packs from. If it is missing, ask.
+- `config.md` names the scorecard artifact's URL. If it is missing, ask.
 
 ## Weekly
 
-1. From this skill’s directory, set `WORK` to the private workflow folder and `plans_dir` to the path in its config. Run the following to produce the scorecard’s array of weekly rows.
+1. From this skill’s directory, set `WORK` to the private workflow folder. Run the following to produce the scorecard’s array of weekly rows.
 
    ```sh
-   python3 -I metrics.py --weeks 12 --plans "$plans_dir" > "$WORK/metrics.json" &&
+   python3 -I metrics.py --weeks 12 > "$WORK/metrics.json" &&
      jq '.weeks' "$WORK/metrics.json" > "$WORK/weekly.json"
    ```
 
