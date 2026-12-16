@@ -47,19 +47,9 @@ check "nix: unlink preserves a real configuration directory" '[[ -d "$HOME/.conf
 
 echo ""
 echo "🧪 link scripts"
-# A machine linked before the worker agents were retired.
-mkdir -p "$HOME/.claude/agents" "$HOME/.agents"
-ln -s "$DOTS/.ai/agents/claude/reviewer.md" "$HOME/.claude/agents/reviewer.md"
-ln -s "$DOTS/.ai/agents/roles" "$HOME/.agents/roles"
 "$DOTS/link-claude.sh" >/dev/null && "$DOTS/link-codex.sh" >/dev/null && "$DOTS/link-opencode.sh" >/dev/null
 check "claude: rules and skills linked" '[[ -L "$HOME/.claude/CLAUDE.md" && -e "$HOME/.claude/skills/git-workflow/SKILL.md" ]]'
 check "codex: shared skills linked" '[[ -L "$HOME/.codex/AGENTS.md" && -e "$HOME/.agents/skills/delegate/SKILL.md" ]]'
-check "retired agent and role links are pruned" '[[ ! -L "$HOME/.claude/agents/reviewer.md" && ! -L "$HOME/.agents/roles" ]]'
-
-mkdir -p "$HOME/.codex/skills"
-ln -s "$DOTS/.ai/skills/git-workflow" "$HOME/.codex/skills/git-workflow"
-"$DOTS/link-codex.sh" >/dev/null
-check "codex: legacy ~/.codex/skills link is migrated away" '[[ ! -e "$HOME/.codex/skills/git-workflow" && ! -L "$HOME/.codex/skills/git-workflow" ]]'
 
 mv "$DOTS/.ai/skills/delegate" "$TMP/delegate"
 "$DOTS/link-claude.sh" >/dev/null

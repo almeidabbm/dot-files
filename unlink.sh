@@ -36,7 +36,6 @@ remove_symlink "$HOME/.config/tmux/CHEATSHEET.md" "tmux cheat sheet"
 echo ""
 echo "🐚 Shell configuration:"
 remove_symlink "$HOME/.zshrc" "Zsh config"
-remove_symlink "$HOME/.p10k.zsh" "Powerlevel10k config"
 
 echo ""
 "$(cd "$(dirname "$0")" && pwd)/unlink-nix.sh"
@@ -72,12 +71,6 @@ echo "🧩 Agent plugins:"
 
 echo ""
 echo "🔧 Tool configurations:"
-am="$HOME/.local/bin/agent-memory"
-if [[ -L "$am" ]] && [[ "$(readlink "$am")" == *"$HOME/Develop/dot-files/.ai/bin/agent-memory"* ]]; then
-    echo "  ❌ Removing legacy agent-memory CLI: $am"
-    rm "$am"
-fi
-remove_symlink "$HOME/.default-npm-packages" "NPM packages"
 remove_symlink "$HOME/.fzf.zsh" "FZF config (Linux)"
 remove_symlink "$HOME/.fzf.mac.zsh" "FZF config (macOS)"
 

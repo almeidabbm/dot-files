@@ -29,19 +29,6 @@ check_link() {
     fi
 }
 
-check_absent() {
-    local target="$1"
-    local desc="$2"
-
-    if [[ -e "$target" ]] || [[ -L "$target" ]]; then
-        echo "  ❌ $desc — still present ($target); run link-*.sh to clear"
-        ((fail++))
-    else
-        echo "  ✅ $desc"
-        ((pass++))
-    fi
-}
-
 check_installed() {
     local desc="$1"
     local fix="$2"
@@ -65,7 +52,6 @@ check_link "$HOME/.config/tmux/tmux.conf" "/dot-files/.config/tmux/tmux.conf" "t
 check_link "$HOME/.config/nvim/lua" "/dot-files/.config/nvim/lua" "Neovim lua config"
 check_link "$HOME/.config/nix" "/dot-files/.config/nix" "Personal Nix configuration"
 check_link "$HOME/.zshrc" "/dot-files/.zshrc" "Zsh config"
-check_link "$HOME/.p10k.zsh" "/dot-files/.p10k.zsh" "Powerlevel10k theme"
 if [[ "$(uname)" == "Darwin" ]]; then
     check_link "$HOME/.fzf.mac.zsh" "/dot-files/.fzf.mac.zsh" "FZF config (macOS)"
 else
@@ -85,7 +71,6 @@ echo "📜 Shared AI rules (one source -> three tools)"
 check_link "$HOME/.claude/CLAUDE.md" "$SHARED" "Claude   global rules"
 check_link "$HOME/.codex/AGENTS.md" "$SHARED" "Codex    global rules"
 check_link "$HOME/.config/opencode/AGENTS.md" "$SHARED" "OpenCode global rules"
-check_absent "$HOME/.local/bin/agent-memory" "Legacy agent-memory CLI absent"
 
 echo ""
 echo "🧩 Skills (.ai/skills -> Claude, and ~/.agents/skills for Codex + OpenCode)"

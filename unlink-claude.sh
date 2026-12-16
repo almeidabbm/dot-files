@@ -43,7 +43,6 @@ remove_repo_links() {
 echo "🤖 Cleaning up Claude Code symlinks..."
 remove_symlink "$HOME/.claude/CLAUDE.md" "Claude global rules"
 remove_repo_links "$HOME/.claude/skills" "skills" "Claude skill"
-remove_repo_links "$HOME/.claude/agents" "agents" "Claude agent"
 
 echo ""
 echo "  ℹ️  Shared ~/.agents links stay until unlink.sh removes them"

@@ -42,7 +42,6 @@ create_symlink "$HOME/Develop/dot-files/.config/tmux/CHEATSHEET.md" "$HOME/.conf
 echo ""
 echo "🐚 Setting up shell configuration..."
 create_symlink "$HOME/Develop/dot-files/.zshrc" "$HOME/.zshrc" "Zsh config"
-create_symlink "$HOME/Develop/dot-files/.p10k.zsh" "$HOME/.p10k.zsh" "Powerlevel10k theme"
 
 echo ""
 echo "❄️  Setting up Nix configuration..."

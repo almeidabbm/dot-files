@@ -35,31 +35,7 @@ prune_dangling_links() {
     done
 }
 
-# Drop every link into this repo's .ai/skills/ from a directory that is no longer a skill location.
-remove_legacy_skill_links() {
-    local dir="$1"
-    local label="$2"
-    [[ -d "$dir" ]] || return 0
-    local link
-    for link in "$dir"/*; do
-        [[ -L "$link" ]] || continue
-        if [[ "$(readlink "$link")" == "$DOTFILES_DIR/.ai/skills/"* ]]; then
-            rm "$link"
-            echo "  🗑️  Removed legacy $label: $(basename "$link")"
-        fi
-    done
-}
-
-remove_agent_memory_cli() {
-    local target="$HOME/.local/bin/agent-memory"
-    if [[ -L "$target" ]] && [[ "$(readlink "$target")" == *"$DOTFILES_DIR/.ai/bin/agent-memory"* ]]; then
-        rm "$target"
-        echo "  🗑️  Removed legacy agent-memory CLI"
-    fi
-}
-
 echo "⚡ Setting up OpenCode configuration..."
-remove_agent_memory_cli
 
 echo ""
 echo "🔗 Creating symlinks..."
@@ -70,16 +46,11 @@ create_symlink "$DOTFILES_DIR/.ai/shared-instructions.md" \
 echo ""
 echo "🧩 Skills (~/.agents/skills, read by Codex and OpenCode)"
 prune_dangling_links "$HOME/.agents/skills" "shared skill"
-remove_legacy_skill_links "$HOME/.config/opencode/skills" "OpenCode skill"
 for skill in "$DOTFILES_DIR"/.ai/skills/*/; do
     name="$(basename "$skill")"
     create_symlink "${skill%/}" "$HOME/.agents/skills/$name" "Skill $name"
 done
 
-echo ""
-echo "🧹 Retired worker agents (built-in subagents replace them)"
-prune_dangling_links "$HOME/.config/opencode/agents" "OpenCode agent"
-prune_dangling_links "$HOME/.agents" "role briefs"
 
 echo ""
 echo "  ℹ️  Restart OpenCode to reload AGENTS.md"
