@@ -30,7 +30,7 @@ Give the worker these execution rules alongside the upstream procedure. Use Ligh
 
 ## Review and prove
 
-1. **Review the code.** Give at least three fresh reviewers on different models, at least one from a different provider than the implementer’s, the same independent-review brief from `delegate` and the risk map.
+1. **Review the code.** Give at least three fresh reviewers, each on a different model, the same independent-review brief from `delegate` and the risk map.
 2. **Prove the behavior.** In parallel with review, follow the fetched skill and give its proof worker the absolute path. The worker gets the user's words and source pointers and derives scenarios independently. Keep the checkout, branch and preview stable until the verdict returns.
 3. **Reconcile and fix.** Compare the checked scenarios with the risk map. Test uncovered risks separately and add their evidence to the same proof before validating its verdict again. Fix every blocker and should-fix, then get fresh reviews and rerun affected proof scenarios. Advance only on a clean review round and a checked passing verdict for the current change. Report incomplete evidence or unresolved decisions with the PR still in draft. After three unsuccessful rounds, report the remaining findings to the user.
 4. **Trim the diff.** Run `ponytail` on the final diff. Preserve the ticket's requirements. Any edit needs a fresh review and proof of the affected flows before proceeding.

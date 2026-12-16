@@ -26,7 +26,7 @@ Choose the agent and provider for the assignment, using models and effort levels
 - Match capability and cost to the task. Use the model's default effort unless the assignment warrants an override; increase effort or capability when evidence shows the first choice was insufficient.
 - Investigate on the native route unless another provider fits better or the user requests it.
 - Implement on whichever provider fits. When several fit and their usage limits are visible, choose the one with more of its weekly limit left.
-- Review on a different provider from the implementer's. If none is available, use a different model and say so in the verdict.
+- Review on a different model from the implementer's, on any available provider, preferring Codex or Claude, at high effort. Spread several reviewers across models.
 - Check the actual model when the tool reports it; aliases can resolve differently across hosts and accounts. Use an exact model ID when that distinction matters.
 - Briefly explain what is delegated and why. Mention model and effort only when requested or when the choice involves a meaningful tradeoff.
 
@@ -50,17 +50,9 @@ Ask them to report missing context or capabilities instead of inventing requirem
 
 ## Run
 
-Use the host’s delegation route for the requested provider and settings. In standalone Claude Code, use the Agent tool for a built-in worker. When the host permits a CLI worker, Claude accepts a brief on stdin.
-
-```bash
-cd "$workdir" && claude -p --model "$model" --effort "$effort" \
-  --permission-mode "$permission_mode" --output-format json < "$brief_file"
-```
-
-Set the variables from the assignment. Use `plan` for investigation and review, or `acceptEdits` for authorized implementation. A follow-up on an implementation can use the returned `session_id`. Each independent review starts fresh.
+Use the host’s delegation route when it reaches the chosen provider, model and effort. Otherwise run that provider’s CLI non-interactively, reading its help for model, effort, working directory, permissions and output format. Run investigation and review read-only, and implementation with edits only when authorized. A follow-up on an implementation can resume its session. Each independent review starts fresh.
 
 - Keep the worker inside the parent's authorized scope. A denied action stays denied across agents, providers, and tools; use the host's approval mechanism instead of a bypass flag.
-- Other installed agent CLIs (`cursor-agent -p`, `grok -p`) are eligible after reading their help for model selection, working directory, output format, and permissions. They are not part of the default routes.
 - If a route or model is unavailable, distinguish model access from authentication, permissions, and task failure. Report the missing capability. Honor a requested provider or model when choosing how to proceed.
 
 ## Coordinate And Verify
@@ -69,7 +61,7 @@ Set the variables from the assignment. Use `plan` for investigation and review, 
 - Keep branch changes, commits, pushes, and integration with the parent unless explicitly assigned. Git operations follow the `git-workflow` skill.
 - Do independent work or wait while a worker runs; collect required results before dependent decisions.
 - Review actual diffs and source evidence against the brief. Reuse valid test evidence, run missing checks, and recheck affected behavior after integration.
-- For an independent review, give the worker the spec, diff, estimate when available, repo rules and [review standards](review-standards.md). Leave out the implementer’s reasoning. Have the worker trace the changed behaviour through its callers, choose checks for its likely failure modes, and report findings that affect correctness or the spec. If the evidence supports the change, a clean review is sufficient. Every review round, re-reviews of fixes included, uses new workers; never resume or message an earlier reviewer. After three review-and-fix rounds, step back and reconsider the approach instead of another round. When several reviewers ran, merge their reports into one verdict for the user: what to read yourself (or nothing), the test link, and any disagreement between reviewers.
+- For an independent review, give the worker the spec, diff, estimate when available, repo rules and [review standards](review-standards.md). Leave out the implementer’s reasoning. Have the worker trace the changed behaviour through its callers, choose checks for its likely failure modes, and report findings that affect correctness or the spec. If the evidence supports the change, a clean review is sufficient. Every review round, re-reviews of fixes included, uses new workers; never resume or message an earlier reviewer. After three review-and-fix rounds, step back and reconsider the approach instead of another round. When several reviewers ran, merge their reports into one verdict for the user: each reviewer's model and effort, what to read yourself (or nothing), the test link, and any disagreement between reviewers.
 - When a worker's result is off course, restart it from the last good commit with a corrected brief rather than patching its output; patch only when the fix is small and clear.
 - When the implementation approach is genuinely uncertain, run two or three workers on the same brief in separate worktrees and keep the best, then delete the rest. Skip this when the approach is clear; it multiplies cost.
 - If a worker fails, inspect its output and partial changes before retrying. Correct the brief, execution problem, model, or effort; after repeated failure, reassess the approach instead of relaunching the same task.
