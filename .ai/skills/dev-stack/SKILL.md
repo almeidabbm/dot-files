@@ -9,7 +9,7 @@ The laptop holds one local stack, on the default branch. Every other branch runs
 
 ## Repo specifics first
 
-Read `$(git rev-parse --path-format=absolute --git-common-dir)/../.local/runtime/stack.md`. It names the remote provider, its recipe, logins and the local stack's commands, and it overrides the defaults below. When it is missing, ask which remote environment the repo uses before starting anything local.
+The repo's own instructions name its remote preview provider and local stack commands, and they override the defaults below. When they don't, ask which remote environment the repo uses before starting anything local.
 
 ## Decide
 
