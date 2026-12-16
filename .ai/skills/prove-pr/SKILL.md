@@ -26,7 +26,7 @@ Read that file directly. Its slash command is user-invoked. If the fetch or read
 
 ## Repo-specific proof
 
-Give the worker these execution rules alongside the upstream procedure. Use Lightdash recipes on Lightdash and the target repo’s test or preview instructions elsewhere. If the upstream blast-radius or benchmarking skills are unavailable, use [the review layers](../git-workflow/LAYERS.md) to assess regression risk and the repo’s benchmark method for performance claims. Record any measurement the evidence cannot establish. For security changes, use defensive tests and code review. Keep captures local unless their destination is authorized for this PR.
+Give the worker these execution rules alongside the upstream procedure. Use the target repo’s test or preview instructions. If the upstream blast-radius or benchmarking skills are unavailable, use [the review layers](../git-workflow/LAYERS.md) to assess regression risk and the repo’s benchmark method for performance claims. Record any measurement the evidence cannot establish. For security changes, use defensive tests and code review. Keep captures local unless their destination is authorized for this PR.
 
 ## Review and prove
 
